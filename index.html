@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1B2A49">
+  <meta name="description" content="長輩股友小祕書 — 天氣保暖、今日菜價蛋豬、即時大盤、投資晨報與融資斷頭雷達">
+  <title>🌿 長輩股友小祕書</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部固定資訊與操作列 -->
+    <header class="top-header" id="topHeader">
+      <div class="brand-row">
+        <div class="brand-title-wrap">
+          <span class="brand-logo" aria-hidden="true">🌿</span>
+          <div>
+            <h1 class="brand-title">長輩股友小祕書</h1>
+            <p class="brand-meta" id="headerMeta">載入中…</p>
+          </div>
+        </div>
+        <button type="button" class="btn-font-toggle" id="fontToggleBtn" aria-pressed="false" title="切換標準或特大字體">
+          🔍 字體：<span id="fontModeLabel">標準</span>
+        </button>
+      </div>
+
+      <div class="sub-toolbar">
+        <div class="active-tab-banner">
+          <span class="active-tab-icon" id="pageEmoji">☀️</span>
+          <div>
+            <div class="active-tab-name" id="pageTitle">生活早報</div>
+            <div class="active-tab-upd" id="pageUpdated">準備讀取資料…</div>
+          </div>
+        </div>
+        <button type="button" class="btn-refresh" id="refreshBtn" aria-label="重新整理本頁資料">
+          <span class="refresh-icon" id="refreshIcon" aria-hidden="true">🔄</span>
+          <span>重新整理</span>
+        </button>
+      </div>
+
+      <div class="demo-banner" id="demoBanner" hidden>
+        💡 目前顯示「預覽示範資料」；填入 <code>GAS_API_URL</code> 後即連線即時行情
+      </div>
+    </header>
+
+    <!-- 狀態提示吐司 -->
+    <div class="toast" id="toastMsg" role="status" aria-live="polite" hidden></div>
+
+    <!-- 主內容區（5 個分頁容器，按需載入） -->
+    <main class="main-content" id="mainContent">
+      <section class="tab-panel is-active" id="panel-morning" data-tab="morning" aria-label="早報"></section>
+      <section class="tab-panel" id="panel-live" data-tab="live" aria-label="即時大盤" hidden></section>
+      <section class="tab-panel" id="panel-grocery" data-tab="grocery" aria-label="買菜特價" hidden></section>
+      <section class="tab-panel" id="panel-brief" data-tab="brief" aria-label="股市晨報" hidden></section>
+      <section class="tab-panel" id="panel-radar" data-tab="radar" aria-label="斷頭雷達" hidden></section>
+    </main>
+
+    <!-- 底部固定 5 大分頁導覽列 -->
+    <nav class="bottom-nav" aria-label="主要功能選單">
+      <button type="button" class="nav-btn is-active" data-target="morning" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">☀️</span>
+        <span class="nav-label">早報</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="live">
+        <span class="nav-icon" aria-hidden="true">📈</span>
+        <span class="nav-label">大盤</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="grocery">
+        <span class="nav-icon" aria-hidden="true">🥬</span>
+        <span class="nav-label">買菜</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="brief">
+        <span class="nav-icon" aria-hidden="true">📑</span>
+        <span class="nav-label">晨報</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="radar">
+        <span class="nav-icon" aria-hidden="true">🩸</span>
+        <span class="nav-label">斷頭</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
