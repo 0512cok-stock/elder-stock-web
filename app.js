@@ -4,13 +4,13 @@
 // ====================================================================
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyEdU5WQlIS6LT6bINkPYs3m4dtcbzOvzJijO9hyRjsNzFqXqNOTfNr6QI5BWJTNNI-6w/exec';
 
-// 分頁中繼設定
+// 分頁中繼設定（保持簡短 4 字，避免窄螢幕標題折行）
 const TAB_META = {
   morning: { emoji: '☀️', title: '生活早報', color: '#1565C0' },
-  live:    { emoji: '📈', title: '即時大盤與漲跌停', color: '#C62828' },
-  grocery: { emoji: '🥬', title: '買菜・蛋價・毛豬特價', color: '#558B2F' },
-  brief:   { emoji: '📑', title: '股市與新聞晨報', color: '#1E2A44' },
-  radar:   { emoji: '🩸', title: '融資斷頭搶反彈雷達', color: '#B71C1C' }
+  live:    { emoji: '📈', title: '即時大盤', color: '#C62828' },
+  grocery: { emoji: '🥬', title: '買菜特價', color: '#558B2F' },
+  brief:   { emoji: '📑', title: '股市晨報', color: '#1E2A44' },
+  radar:   { emoji: '🩸', title: '斷頭雷達', color: '#B71C1C' }
 };
 
 const STATE = {

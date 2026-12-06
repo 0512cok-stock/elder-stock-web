@@ -43,15 +43,14 @@
   --bottom-nav-h: 68px;
 }
 
-/* 特大字體模式（一鍵切換） */
+/* 特大字體模式（只放大閱讀內容，不撐大頂部標題列與底部導覽列） */
 html.font-xl {
-  --fs-xs: 16.5px;
+  --fs-xs: 16px;
   --fs-sub: 17.5px;
   --fs-body: 20.5px;
-  --fs-card-title: 22.5px;
+  --fs-card-title: 22px;
   --fs-val: 23px;
-  --fs-hero: 36px;
-  --fs-nav: 16.5px;
+  --fs-hero: 35px;
 }
 
 *, *::before, *::after {
@@ -85,62 +84,71 @@ body {
   position: relative;
 }
 
-/* ---- 頂部固定導覽與操作區 ---- */
+/* ---- 頂部極簡單行固定列（高度約 54px，絕不擋住內容） ---- */
 .top-header {
   position: sticky;
   top: 0;
   z-index: 30;
   background: linear-gradient(135deg, #1B2A49 0%, #284272 100%);
   color: #FFFFFF;
-  padding: 12px 14px 12px;
-  box-shadow: 0 3px 12px rgba(27, 42, 73, 0.22);
+  padding: 8px 10px;
+  box-shadow: 0 2px 10px rgba(27, 42, 73, 0.22);
 }
 
-.brand-row {
+.header-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-height: 38px;
 }
 
-.brand-title-wrap {
+.active-tab-banner {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
-.brand-logo {
-  font-size: 24px;
+.active-tab-icon {
+  font-size: 20px;
   line-height: 1;
   flex-shrink: 0;
 }
 
-.brand-title {
+.active-tab-name {
   margin: 0;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: 0.3px;
+  line-height: 1.2;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.brand-meta {
-  margin: 1px 0 0;
-  font-size: 14px;
-  color: #DCE5F7;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .btn-font-toggle {
   flex-shrink: 0;
-  min-height: 42px;
-  padding: 6px 12px;
+  height: 38px;
+  padding: 0 10px;
   border-radius: 999px;
-  border: 2px solid rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
   background: rgba(255, 255, 255, 0.14);
   color: #FFFFFF;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
@@ -151,69 +159,29 @@ body {
 }
 
 .btn-font-toggle:active {
-  transform: scale(0.97);
-}
-
-.sub-toolbar {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.active-tab-banner {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.active-tab-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  flex-shrink: 0;
-}
-
-.active-tab-name {
-  font-size: var(--fs-card-title);
-  font-weight: 800;
-  line-height: 1.25;
-}
-
-.active-tab-upd {
-  font-size: 14px;
-  color: #DCE5F7;
-  margin-top: 2px;
+  transform: scale(0.96);
 }
 
 .btn-refresh {
   flex-shrink: 0;
-  min-height: 46px;
-  padding: 8px 14px;
-  border-radius: 14px;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 12px;
   border: none;
   background: #FFFFFF;
   color: var(--navy);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
 }
 
 .btn-refresh:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .btn-refresh:disabled {
@@ -230,13 +198,26 @@ body {
   to { transform: rotate(360deg); }
 }
 
+/* 隨頁面捲動的精簡地點／更新時間列 */
+.meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 0 4px 10px;
+  font-size: 13.5px;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
 .demo-banner {
-  margin-top: 8px;
+  margin: 0 0 12px;
   padding: 6px 10px;
   border-radius: 10px;
   background: rgba(255, 243, 205, 0.95);
   color: #5C3D00;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -251,18 +232,18 @@ body {
 /* ---- 吐司提示 ---- */
 .toast {
   position: fixed;
-  top: 128px;
+  top: 64px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 50;
   background: rgba(27, 31, 42, 0.92);
   color: #FFFFFF;
-  padding: 10px 18px;
+  padding: 9px 16px;
   border-radius: 999px;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-  max-width: calc(100vw - 32px);
+  max-width: calc(100vw - 24px);
   text-align: center;
 }
 

@@ -10,37 +10,22 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- 頂部固定資訊與操作列 -->
+    <!-- 頂部極簡單行固定列（不擋內容） -->
     <header class="top-header" id="topHeader">
-      <div class="brand-row">
-        <div class="brand-title-wrap">
-          <span class="brand-logo" aria-hidden="true">🌿</span>
-          <div>
-            <h1 class="brand-title">長輩股友小祕書</h1>
-            <p class="brand-meta" id="headerMeta">載入中…</p>
-          </div>
-        </div>
-        <button type="button" class="btn-font-toggle" id="fontToggleBtn" aria-pressed="false" title="切換標準或特大字體">
-          🔍 字體：<span id="fontModeLabel">標準</span>
-        </button>
-      </div>
-
-      <div class="sub-toolbar">
+      <div class="header-bar">
         <div class="active-tab-banner">
-          <span class="active-tab-icon" id="pageEmoji">☀️</span>
-          <div>
-            <div class="active-tab-name" id="pageTitle">生活早報</div>
-            <div class="active-tab-upd" id="pageUpdated">準備讀取資料…</div>
-          </div>
+          <span class="active-tab-icon" id="pageEmoji" aria-hidden="true">☀️</span>
+          <h1 class="active-tab-name" id="pageTitle">生活早報</h1>
         </div>
-        <button type="button" class="btn-refresh" id="refreshBtn" aria-label="重新整理本頁資料">
-          <span class="refresh-icon" id="refreshIcon" aria-hidden="true">🔄</span>
-          <span>重新整理</span>
-        </button>
-      </div>
-
-      <div class="demo-banner" id="demoBanner" hidden>
-        💡 目前顯示「預覽示範資料」；填入 <code>GAS_API_URL</code> 後即連線即時行情
+        <div class="header-actions">
+          <button type="button" class="btn-font-toggle" id="fontToggleBtn" aria-pressed="false" title="切換標準或特大字體">
+            🔍 <span id="fontModeLabel">標準</span>
+          </button>
+          <button type="button" class="btn-refresh" id="refreshBtn" aria-label="重新整理本頁資料">
+            <span class="refresh-icon" id="refreshIcon" aria-hidden="true">🔄</span>
+            <span>更新</span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -49,6 +34,15 @@
 
     <!-- 主內容區（5 個分頁容器，按需載入） -->
     <main class="main-content" id="mainContent">
+      <!-- 隨頁面捲動的精簡資訊列（不佔固定高度） -->
+      <div class="meta-strip">
+        <span id="headerMeta">載入中…</span>
+        <span id="pageUpdated">準備讀取…</span>
+      </div>
+      <div class="demo-banner" id="demoBanner" hidden>
+        💡 目前顯示「預覽示範資料」；填入 <code>GAS_API_URL</code> 後即連線即時行情
+      </div>
+
       <section class="tab-panel is-active" id="panel-morning" data-tab="morning" aria-label="早報"></section>
       <section class="tab-panel" id="panel-live" data-tab="live" aria-label="即時大盤" hidden></section>
       <section class="tab-panel" id="panel-grocery" data-tab="grocery" aria-label="買菜特價" hidden></section>
