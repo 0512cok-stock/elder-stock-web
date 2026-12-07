@@ -723,27 +723,46 @@ function renderLive(d) {
   }
   parts.push(cardHtml('📊 台指期近月（日夜盤自動切換）', fRows.join(''), { sub: tx ? tx.name : '', color: '#1F6FEB' }));
 
-  // 漲跌停家數
+  // 漲跌停家數（相容新舊版後端欄位：含鎖死家數、曾觸及打開家數、依成交值排序與完整名單展開）
   const lim = d.limits || {};
   if (lim.ok) {
+    const upAll = lim.upAll || lim.upNames || [];
+    const dnAll = lim.downAll || lim.downNames || [];
+    const upTop = lim.upNames || [];
+    const dnTop = lim.downNames || [];
+    const hasUpLock = typeof lim.upLocked === 'number';
+    const hasDnLock = typeof lim.downLocked === 'number';
     const lHtml = `
       <div class="tip-item" style="font-weight:800">${esc(lim.judge)}</div>
       <div class="limit-grid">
         <div class="limit-box is-up">
-          <div class="limit-label fg-up">🔴 漲停家數</div>
+          <div class="limit-label fg-up">🔴 目前漲停</div>
           <div class="limit-count fg-up">${lim.upCount} 家</div>
-          <div class="limit-sub">上市 ${lim.upTse} / 上櫃 ${lim.upOtc}</div>
+          <div class="limit-sub">上市 ${lim.upTse} / 上櫃 ${lim.upOtc}${hasUpLock ? `<br>🔒 鎖死 ${lim.upLocked} 家` : ''}${lim.upOpenCount ? `<br>曾觸打開 ${lim.upOpenCount} 家` : ''}</div>
         </div>
         <div class="limit-box is-down">
-          <div class="limit-label fg-down">🟢 跌停家數</div>
+          <div class="limit-label fg-down">🟢 目前跌停</div>
           <div class="limit-count fg-down">${lim.downCount} 家</div>
-          <div class="limit-sub">上市 ${lim.downTse} / 上櫃 ${lim.downOtc}</div>
+          <div class="limit-sub">上市 ${lim.downTse} / 上櫃 ${lim.downOtc}${hasDnLock ? `<br>🔒 鎖死 ${lim.downLocked} 家` : ''}${lim.downOpenCount ? `<br>曾觸打開 ${lim.downOpenCount} 家` : ''}</div>
         </div>
       </div>
-      ${lim.upNames && lim.upNames.length ? `<div class="quote-sub"><strong class="fg-up">漲停代表：</strong>${esc(lim.upNames.join('、'))}</div>` : ''}
-      ${lim.downNames && lim.downNames.length ? `<div class="quote-sub"><strong class="fg-down">跌停代表：</strong>${esc(lim.downNames.join('、'))}</div>` : ''}
+      ${upTop.length ? `<div class="quote-sub"><strong class="fg-up">🔴 漲停指標股：</strong>${esc(upTop.join('、'))}${upAll.length > upTop.length ? ` …共 ${upAll.length} 檔` : ''}</div>` : ''}
+      ${upAll.length > upTop.length ? `
+        <details class="inline-fold">
+          <summary>展開全部 ${upAll.length} 家目前漲停名單 ▼</summary>
+          <div class="quote-sub" style="margin-top:6px">${esc(upAll.join('、'))}</div>
+        </details>` : ''}
+      ${lim.upOpenNames && lim.upOpenNames.length ? `<div class="quote-sub"><strong>💡 曾觸漲停（已打開 ${lim.upOpenCount} 家）：</strong>${esc(lim.upOpenNames.join('、'))}${lim.upOpenCount > lim.upOpenNames.length ? '…' : ''}</div>` : ''}
+
+      ${dnTop.length ? `<div class="quote-sub"><strong class="fg-down">🟢 跌停指標股：</strong>${esc(dnTop.join('、'))}${dnAll.length > dnTop.length ? ` …共 ${dnAll.length} 檔` : ''}</div>` : ''}
+      ${dnAll.length > dnTop.length ? `
+        <details class="inline-fold">
+          <summary>展開全部 ${dnAll.length} 家目前跌停名單 ▼</summary>
+          <div class="quote-sub" style="margin-top:6px">${esc(dnAll.join('、'))}</div>
+        </details>` : ''}
+      ${lim.downOpenNames && lim.downOpenNames.length ? `<div class="quote-sub"><strong>💡 曾觸跌停（已打開 ${lim.downOpenCount} 家）：</strong>${esc(lim.downOpenNames.join('、'))}${lim.downOpenCount > lim.downOpenNames.length ? '…' : ''}</div>` : ''}
     `;
-    parts.push(cardHtml('🚦 上市櫃漲跌停家數', lHtml, { sub: `統計 ${fmtNum(lim.totalCount, 0)} 檔 4 碼個股｜時間 ${lim.time || '-'}`, color: '#C62828' }));
+    parts.push(cardHtml('🚦 上市櫃漲跌停家數', lHtml, { sub: `統計 ${fmtNum(lim.totalCount, 0)} 檔 4 碼個股（🔒＝鎖死）｜時間 ${lim.time || '-'}`, color: '#C62828' }));
   }
 
   // 自選股即時
